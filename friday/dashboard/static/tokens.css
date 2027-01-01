@@ -1,0 +1,15 @@
+/* The look. Same values as the concept video (media/video/src/lib.jsx) and the phone app (ios/Loupe/Views/Theme.swift);
+   evals/test_look.py fails if they drift apart. */
+@font-face { font-family: Fraunces; src: url(fonts/Fraunces.ttf); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url(fonts/PlexSans.ttf); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url(fonts/PlexMono-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url(fonts/PlexMono-Medium.ttf); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url(fonts/PlexMono-SemiBold.ttf); font-weight: 600 700; font-display: swap; }
+:root {
+  --bg: #0a0a0a; --panel: #121110; --amber: #ffb000; --ink: #ece7dc; --muted: #a29c91; --line: #2b2824;
+  --warm: #1d1607; --view: radial-gradient(ellipse 70% 65% at 50% 38%, #2a1f0d 0%, #14110b 55%, #0d0c0a 100%);
+  --pass: #5bb974; --fail: #ec6a5e; /* only for pass and fail */
+  --serif: Fraunces, Georgia, serif; --sans: "Plex Sans", system-ui, sans-serif; --mono: "Plex Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.16, 1, .3, 1); --stroke: cubic-bezier(.65, 0, .35, 1);
+  --r: 14px; --r-s: 9px;
+}

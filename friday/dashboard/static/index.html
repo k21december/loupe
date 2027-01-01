@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Loupe</title>
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/Fraunces.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/static/fonts/PlexSans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="brand">
+    <svg viewBox="0 0 200 200" fill="none" stroke="#ece7dc" stroke-linecap="round" aria-hidden="true">
+      <defs><radialGradient id="lens" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd98a"/><stop offset=".45" stop-color="#ffb000"/><stop offset="1" stop-color="#5a3d00"/></radialGradient></defs>
+      <circle class="lit" cx="88" cy="88" r="52" fill="url(#lens)" stroke="none"/>
+      <circle class="ring" cx="88" cy="88" r="68" stroke-width="9" stroke-linecap="butt" pathLength="1" transform="rotate(45 88 88)"/>
+      <path class="lit" d="M136 136 178 178" stroke-width="14"/><path class="lit" d="M58 76A32 32 0 0 1 86 56" stroke="#fff3d6" stroke-width="6"/>
+    </svg>
+    <span>Loupe</span>
+  </header>
+  <div class="strip">
+    <span class="chip" id="glasses"></span>
+    <span class="chip" id="friday"></span>
+    <select id="picker" aria-label="Project"></select>
+    <button id="export" hidden>Export</button>
+    <button id="excel" hidden>Open in Excel</button>
+    <button id="settings">Settings</button>
+  </div>
+  <nav class="rail" aria-label="Projects">
+    <ul id="projects"></ul>
+    <div class="sample">
+      <button id="load-sample">Load sample project</button>
+      <button id="remove-sample" hidden>Remove sample</button>
+    </div>
+  </nav>
+  <main>
+    <div class="banner" id="banner" hidden></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <section id="view" role="tabpanel"></section>
+    <section class="chat" id="chat" aria-label="Chat with Friday">
+      <div class="chat-head">
+        <h2>Chat with Friday</h2>
+        <span class="hint" id="chat-scope"></span>
+        <button type="button" id="chat-size" aria-expanded="false">Taller</button>
+        <button type="button" id="chat-new">New chat</button>
+      </div>
+      <ol id="chat-log" aria-live="polite"></ol>
+      <form id="chat-form">
+        <textarea id="chat-input" rows="1" maxlength="4000" aria-label="Message to Friday" placeholder="Type to Friday…"></textarea>
+        <button type="submit" id="chat-send" class="primary">Send</button>
+        <button type="button" id="chat-stop" hidden>Stop</button>
+      </form>
+    </section>
+  </main>
+  <aside class="feed" aria-label="Live feed">
+    <h2 class="eyebrow">Live feed</h2>
+    <ol id="feed"></ol>
+  </aside>
+</div>
+<dialog id="dialog">
+  <form method="dialog" id="export-form">
+    <h2>Export</h2>
+    <fieldset>
+      <legend>Include</legend>
+      <label><input type="checkbox" value="readings" checked> Readings</label>
+      <label><input type="checkbox" value="calculations" checked> Calculations</label>
+      <label><input type="checkbox" value="parts"> Parts/BOM</label>
+      <label><input type="checkbox" value="notes"> Notes</label>
+      <label><input type="checkbox" value="schematics"> Schematics</label>
+      <label><input type="checkbox" value="photos"> Photos</label>
+      <label><input type="checkbox" value="pcb"> PCB files</label>
+    </fieldset>
+    <div class="made" id="export-made"></div>
+    <p class="hint">Sheets go in one Excel workbook. Adding files makes a zip.</p>
+    <p id="export-result" role="status"></p>
+    <menu><button value="close">Close</button><button type="button" id="do-export" class="primary">Make export</button></menu>
+  </form>
+</dialog>
+<dialog id="settings-dialog">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <label class="check">High-res photo mode <input type="checkbox" class="switch" id="set-highres"></label>
+    <p class="hint">Friday uses the 12 MP photos you take with the glasses' capture button, once iCloud Photos
+      brings them to this Mac.</p>
+    <label class="field">Photo folder on the Mac <input type="text" id="set-folder" spellcheck="false"></label>
+    <label class="check">Take every new photo in this folder <input type="checkbox" class="switch" id="set-any"></label>
+    <p class="hint">Leave off unless the folder only ever gets glasses photos. When off, only photos tagged as
+      from Meta, Ray-Ban or Oakley are copied.</p>
+    <p class="hint" id="set-status" role="status"></p>
+    <div class="pair-link" id="pair-link" hidden><span>iPhone app</span>
+      <a class="link" href="/pair" target="_blank" rel="noopener">Show pairing code</a></div>
+    <menu><button value="close">Close</button><button type="button" id="set-save" class="primary">Save</button></menu>
+  </form>
+</dialog>
+<script src="/static/schematic.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/chat.js"></script>
+</body>
+</html>
