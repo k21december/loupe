@@ -1,0 +1,25 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+
+# your own data and session files
+photos/
+*.xlsx
+session/
+media/*
+!media/video/
+
+# secrets and signing material
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.mobileprovision
+
+# phone app and channel build output
+.build-ios/
+ios/Config/Local.xcconfig
+ios/*.xcodeproj/
+channel/node_modules/
