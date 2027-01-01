@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="720" height="600" font-family="monospace" font-size="16">
+<rect width="360" height="300" fill="white"/>
+<path d="M60 40H180V70M180 130V180M180 150H300M180 240V260H60" fill="none" stroke="black" stroke-width="2"/>
+<rect x="165" y="70" width="30" height="60" fill="none" stroke="black" stroke-width="2"/>
+<rect x="165" y="180" width="30" height="60" fill="none" stroke="black" stroke-width="2"/>
+<text x="20" y="30">VIN 12 V</text><text x="205" y="105">R1 2.2k</text><text x="205" y="215">R2 1k</text>
+<text x="260" y="140">VOUT</text><text x="20" y="282">GND</text>
+</svg>
