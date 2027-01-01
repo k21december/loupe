@@ -1,0 +1,10 @@
+# Friday for OpenAI Codex CLI (ChatGPT sign-in). Add this to ~/.codex/config.toml.
+# Replace /path/to/friday (both places). Run ./install_mac.sh or make .venv first (see codex/README.md).
+[mcp_servers.friday]
+command = "/path/to/friday/.venv/bin/python"
+args = ["-m", "friday.server"]
+# Run Friday's tools without asking. Delete this line to be asked each time.
+default_tools_approval_mode = "approve"
+
+[mcp_servers.friday.env]
+PYTHONPATH = "/path/to/friday"
