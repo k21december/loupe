@@ -1,0 +1,77 @@
+diff --git a/ClaudeVision/ios/ClaudeVision/Intents/StartLoupeIntent.swift b/ClaudeVision/ios/ClaudeVision/Intents/StartLoupeIntent.swift
+new file mode 100644
+index 0000000..1893ed5
+--- /dev/null
++++ b/ClaudeVision/ios/ClaudeVision/Intents/StartLoupeIntent.swift
+@@ -0,0 +1,44 @@
++import AppIntents
++
++/// "Start Loupe": connect to Claude and the glasses without opening the app.
++/// Runs from Shortcuts, the Action Button or Control Center (via a shortcut).
++struct StartLoupeIntent: AppIntent, ForegroundContinuableIntent {
++    static var title: LocalizedStringResource = "Start Loupe"
++    static var description = IntentDescription("Connect the glasses and start Friday mode.")
++    static var openAppWhenRun = false
++
++    @MainActor
++    func perform() async throws -> some IntentResult & ProvidesDialog {
++        let session = SessionViewModel.shared
++        if !session.isConnected {
++            await session.connect()
++        }
++        // connect() only opens the socket; wait up to 8 s for the Mac to answer.
++        // Once it does, the app starts the glasses and the mic by itself.
++        for _ in 0..<32 where !session.isConnected {
++            try await Task.sleep(nanoseconds: 250_000_000)
++        }
++        guard session.isConnected else {
++            return .result(dialog: "Loupe could not reach the Mac.")
++        }
++        for _ in 0..<32 where !session.speechManager.isListening {
++            try await Task.sleep(nanoseconds: 250_000_000)
++        }
++        guard session.speechManager.isListening else {
++            // iOS can refuse to start the microphone from the background.
++            throw needsToContinueInForegroundError("Open Loupe to finish starting.")
++        }
++        return .result(dialog: "Loupe is on.")
++    }
++}
++
++struct LoupeShortcuts: AppShortcutsProvider {
++    static var appShortcuts: [AppShortcut] {
++        AppShortcut(
++            intent: StartLoupeIntent(),
++            phrases: ["Start Loupe in \(.applicationName)"],
++            shortTitle: "Start Loupe",
++            systemImageName: "eyeglasses"
++        )
++    }
++}
+diff --git a/ClaudeVision/ios/ClaudeVision/ViewModels/SessionViewModel.swift b/ClaudeVision/ios/ClaudeVision/ViewModels/SessionViewModel.swift
+index 967c32f..c39857d 100644
+--- a/ClaudeVision/ios/ClaudeVision/ViewModels/SessionViewModel.swift
++++ b/ClaudeVision/ios/ClaudeVision/ViewModels/SessionViewModel.swift
+@@ -64,6 +64,9 @@ class SessionViewModel: ObservableObject {
+     let speechManager = SpeechManager()
+     let cameraManager = CameraManager()
+     let rayBanManager = RayBanManager()
++
++    /// One instance for the screen and for the "Start Loupe" App Intent.
++    static let shared = SessionViewModel()
+     private var cancellables = Set<AnyCancellable>()
+ 
+     init(config: ClaudeConfig = ClaudeConfig.load()) {
+diff --git a/ClaudeVision/ios/ClaudeVision/Views/ContentView.swift b/ClaudeVision/ios/ClaudeVision/Views/ContentView.swift
+index f6f7f47..9756b4f 100644
+--- a/ClaudeVision/ios/ClaudeVision/Views/ContentView.swift
++++ b/ClaudeVision/ios/ClaudeVision/Views/ContentView.swift
+@@ -10,7 +10,7 @@ extension Color {
+ // MARK: - ContentView
+ 
+ struct ContentView: View {
+-    @StateObject private var viewModel = SessionViewModel()
++    @StateObject private var viewModel = SessionViewModel.shared
+     @State private var showSettings = false
+     @State private var textInput = ""
+     @State private var hasRequestedPermissions = false

@@ -1,0 +1,20 @@
+diff --git a/ClaudeVision/ios/ClaudeVision/Services/SpeechManager.swift b/ClaudeVision/ios/ClaudeVision/Services/SpeechManager.swift
+index c09a11d..927157b 100644
+--- a/ClaudeVision/ios/ClaudeVision/Services/SpeechManager.swift
++++ b/ClaudeVision/ios/ClaudeVision/Services/SpeechManager.swift
+@@ -533,10 +533,11 @@ class SpeechManager: NSObject, ObservableObject {
+         utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+         utterance.rate = AVSpeechUtteranceDefaultSpeechRate
+ 
+-        if let premiumVoice = AVSpeechSynthesisVoice.speechVoices().first(where: {
+-            $0.language == "en-US" && $0.quality == .enhanced
+-        }) {
+-            utterance.voice = premiumVoice
++        // Best downloaded en-US voice: Premium, else Enhanced, else the system default.
++        if let better = AVSpeechSynthesisVoice.speechVoices()
++            .filter({ $0.language == "en-US" && $0.quality != .default })
++            .max(by: { $0.quality.rawValue < $1.quality.rawValue }) {
++            utterance.voice = better
+         }
+ 
+         appleSynthesizer.speak(utterance)
